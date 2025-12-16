@@ -1,14 +1,10 @@
 version: "3.8"
 
 services:
-  dynamodb:
-    image: amazon/dynamodb-local:latest
-    container_name: dynamodb-local
+  mongo:
+    image: mongo:7
+    container_name: mongo-local
     ports:
-      - "8000:8000"
-    command: "-jar DynamoDBLocal.jar -inMemory -sharedDb"
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8000"]
-      interval: 5s
-      timeout: 2s
-      retries: 20
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: practice1

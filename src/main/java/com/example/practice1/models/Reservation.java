@@ -4,9 +4,9 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import software.amazon.awssdk.enhanced.dynamodb.mapper.annotations.DynamoDbBean;
-import software.amazon.awssdk.enhanced.dynamodb.mapper.annotations.DynamoDbPartitionKey;
-import software.amazon.awssdk.enhanced.dynamodb.mapper.annotations.DynamoDbSortKey;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.CompoundIndex;
+import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.Instant;
 
@@ -14,23 +14,16 @@ import java.time.Instant;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@DynamoDbBean
+@Document(collection = "reservations")
+@CompoundIndex(name = "user_drop_unique", def = "{'userId': 1, 'dropId': 1}", unique = true)
 public class Reservation {
+    @Id
     private String reservationId;    // UUID
+
     private String dropId;
     private String creatorId;
     private String userId;
     private ReservationStatus status;
     private Instant claimedAt;
     private Instant expiresAt;
-
-    @DynamoDbPartitionKey
-    public String getUserId() {
-        return userId;
-    }
-
-    @DynamoDbSortKey
-    public String getDropId() {
-        return dropId;
-    }
 }
